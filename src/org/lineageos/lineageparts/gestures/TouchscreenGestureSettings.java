@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.UserHandle;
+import android.provider.Settings;
 import android.util.ArraySet;
 
 import androidx.preference.ListPreference;
@@ -150,12 +151,38 @@ public class TouchscreenGestureSettings extends SettingsPreferenceFragment
 
         final LineageHardwareManager manager = LineageHardwareManager.getInstance(context);
         final TouchscreenGesture[] gestures = manager.getTouchscreenGestures();
+        if (gestures == null) {
+            return;
+        }
         final int[] actionList = buildActionList(context, gestures);
         for (final TouchscreenGesture gesture : gestures) {
             manager.setTouchscreenGestureEnabled(gesture, actionList[gesture.id] > 0);
         }
+        applyTapAmbient(context, manager, gestures, actionList);
 
         sendUpdateBroadcast(context, gestures);
+    }
+
+    /**
+     * Remixer's "Tap to show ambient" uses the single-tap gesture when the phone has no
+     * doze tap sensor. Leave a gesture the user already assigned alone.
+     */
+    static void applyTapAmbient(final Context context, final LineageHardwareManager manager,
+            final TouchscreenGesture[] gestures, final int[] actions) {
+        if (Settings.Secure.getInt(context.getContentResolver(),
+                Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0) != 1) {
+            return;
+        }
+        for (final TouchscreenGesture gesture : gestures) {
+            if (!"Single tap".equals(gesture.name)) {
+                continue;
+            }
+            if (gesture.id < 0 || gesture.id >= actions.length || actions[gesture.id] > 0) {
+                return;
+            }
+            manager.setTouchscreenGestureEnabled(gesture, true);
+            return;
+        }
     }
 
     private static boolean isTouchscreenGesturesSupported(final Context context) {

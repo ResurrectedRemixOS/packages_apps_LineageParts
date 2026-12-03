@@ -15,6 +15,7 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
+import android.database.ContentObserver;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -41,6 +42,8 @@ import android.view.KeyEvent;
 
 import com.android.internal.os.DeviceKeyHandler;
 
+import lineageos.hardware.LineageHardwareManager;
+import lineageos.hardware.TouchscreenGesture;
 import lineageos.providers.LineageSettings;
 
 import java.util.List;
@@ -64,6 +67,8 @@ public class KeyHandler implements DeviceKeyHandler {
     private final Vibrator mVibrator;
 
     private final SparseIntArray mActionMapping = new SparseIntArray();
+    private boolean mMappingLoaded;
+    private TouchscreenGesture mSingleTap;
     private final boolean mProximityWakeSupported;
     private SensorManager mSensorManager;
     private Sensor mProximitySensor;
@@ -87,8 +92,12 @@ public class KeyHandler implements DeviceKeyHandler {
                     mActionMapping.put(keycodes[i], actions[i]);
                 }
             }
+            mMappingLoaded = true;
+            syncSingleTapForAmbient();
         }
     };
+
+    private final ContentObserver mAmbientObserver;
 
     public KeyHandler(final Context context) {
         mContext = context;
@@ -125,6 +134,20 @@ public class KeyHandler implements DeviceKeyHandler {
         mContext.registerReceiver(mUpdateReceiver,
                 new IntentFilter(TouchscreenGestureConstants.UPDATE_PREFS_ACTION),
                 Context.RECEIVER_NOT_EXPORTED);
+        mAmbientObserver = new ContentObserver(mEventHandler) {
+            @Override
+            public void onChange(boolean selfChange) {
+                syncSingleTapForAmbient();
+            }
+        };
+        try {
+            mContext.getContentResolver().registerContentObserver(
+                    Settings.Secure.getUriFor(Settings.Secure.DOZE_TAP_GESTURE_AMBIENT),
+                    false, mAmbientObserver, UserHandle.USER_ALL);
+            findSingleTap();
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Tap to ambient unavailable", e);
+        }
     }
 
     private class TorchModeCallback extends CameraManager.TorchCallback {
@@ -142,6 +165,16 @@ public class KeyHandler implements DeviceKeyHandler {
     }
 
     public KeyEvent handleKeyEvent(final KeyEvent event) {
+        if (shouldPulseSingleTap(event)) {
+            if (event.getAction() == KeyEvent.ACTION_UP
+                    && !mEventHandler.hasMessages(GESTURE_REQUEST)) {
+                mGestureWakeLock.acquire(EVENT_PROCESS_WAKELOCK_DURATION);
+                mEventHandler.sendMessage(getMessageForAction(
+                        TouchscreenGestureConstants.ACTION_AMBIENT_DISPLAY));
+            }
+            return null;
+        }
+
         final int action = mActionMapping.get(event.getScanCode(), -1);
         if (action < 0 || !hasSetupCompleted()) {
             return event;
@@ -164,6 +197,71 @@ public class KeyHandler implements DeviceKeyHandler {
         }
 
         return null;
+    }
+
+    private void findSingleTap() {
+        try {
+            final LineageHardwareManager manager = LineageHardwareManager.getInstance(mContext);
+            if (!manager.isSupported(LineageHardwareManager.FEATURE_TOUCHSCREEN_GESTURES)) {
+                return;
+            }
+            final TouchscreenGesture[] gestures = manager.getTouchscreenGestures();
+            if (gestures == null) {
+                return;
+            }
+            for (TouchscreenGesture gesture : gestures) {
+                if ("Single tap".equals(gesture.name)) {
+                    mSingleTap = gesture;
+                    return;
+                }
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Single tap gesture unavailable", e);
+        }
+    }
+
+    private boolean isSingleTap(KeyEvent event) {
+        if (mSingleTap == null) {
+            findSingleTap();
+        }
+        return mSingleTap != null && (event.getScanCode() == mSingleTap.keycode
+                || event.getKeyCode() == mSingleTap.keycode);
+    }
+
+    private boolean tapAmbientOn() {
+        return Settings.Secure.getInt(mContext.getContentResolver(),
+                Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0) == 1;
+    }
+
+    /** Pulse only when nobody assigned this gesture to something else. */
+    private boolean shouldPulseSingleTap(KeyEvent event) {
+        if (!isSingleTap(event) || !hasSetupCompleted() || !tapAmbientOn()) {
+            return false;
+        }
+        return mActionMapping.get(mSingleTap.keycode, 0) <= 0;
+    }
+
+    private void syncSingleTapForAmbient() {
+        if (mSingleTap == null) {
+            findSingleTap();
+        }
+        if (mSingleTap == null) {
+            return;
+        }
+        final int assigned = mMappingLoaded
+                ? mActionMapping.get(mSingleTap.keycode, 0) : -1;
+        if (assigned > 0) {
+            return;
+        }
+        if (!mMappingLoaded && !tapAmbientOn()) {
+            return;
+        }
+        try {
+            LineageHardwareManager.getInstance(mContext).setTouchscreenGestureEnabled(
+                    mSingleTap, tapAmbientOn());
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Couldn't update the single tap gesture", e);
+        }
     }
 
     private boolean hasSetupCompleted() {
