@@ -69,6 +69,7 @@ public class KeyHandler implements DeviceKeyHandler {
     private final SparseIntArray mActionMapping = new SparseIntArray();
     private boolean mMappingLoaded;
     private TouchscreenGesture mSingleTap;
+    private boolean mSingleTapLooked;
     private final boolean mProximityWakeSupported;
     private SensorManager mSensorManager;
     private Sensor mProximitySensor;
@@ -200,6 +201,7 @@ public class KeyHandler implements DeviceKeyHandler {
     }
 
     private void findSingleTap() {
+        mSingleTapLooked = true;
         try {
             final LineageHardwareManager manager = LineageHardwareManager.getInstance(mContext);
             if (!manager.isSupported(LineageHardwareManager.FEATURE_TOUCHSCREEN_GESTURES)) {
@@ -221,7 +223,7 @@ public class KeyHandler implements DeviceKeyHandler {
     }
 
     private boolean isSingleTap(KeyEvent event) {
-        if (mSingleTap == null) {
+        if (!mSingleTapLooked) {
             findSingleTap();
         }
         return mSingleTap != null && (event.getScanCode() == mSingleTap.keycode
@@ -229,13 +231,13 @@ public class KeyHandler implements DeviceKeyHandler {
     }
 
     private boolean tapAmbientOn() {
-        return Settings.Secure.getInt(mContext.getContentResolver(),
-                Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0) == 1;
+        return Settings.Secure.getIntForUser(mContext.getContentResolver(),
+                Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0, UserHandle.USER_CURRENT) == 1;
     }
 
     /** Pulse only when nobody assigned this gesture to something else. */
     private boolean shouldPulseSingleTap(KeyEvent event) {
-        if (!isSingleTap(event) || !hasSetupCompleted() || !tapAmbientOn()) {
+        if (!tapAmbientOn() || !isSingleTap(event) || !hasSetupCompleted()) {
             return false;
         }
         return mActionMapping.get(mSingleTap.keycode, 0) <= 0;
