@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_style_title">Aɣanib</string>
+    <string name="network_traffic_size_title">Tiddi</string>
+    <string name="network_traffic_color_title">Ini</string>
+    <string name="network_traffic_color_status_bar">Afeggag n waddad</string>
+    <string name="network_traffic_refresh_title">Sismeḍ</string>
+    <string name="network_traffic_mode_off">Insa</string>
+    <string name="network_traffic_mode_download">Sider</string>
+    <string name="network_traffic_reset">Wennez</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_style_title">Stilo</string>
+    <string name="network_traffic_color_title">Koloro</string>
+    <string name="network_traffic_mode_download">Elŝuti</string>
+    <string name="network_traffic_reset">Restarigi</string>
+</resources>

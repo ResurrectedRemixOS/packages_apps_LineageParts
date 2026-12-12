@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_units_category">Unedau</string>
+    <string name="network_traffic_style_title">Arddull</string>
+    <string name="network_traffic_size_title">Maint</string>
+    <string name="network_traffic_color_title">Lliw</string>
+    <string name="network_traffic_color_status_bar">Bar statws</string>
+    <string name="network_traffic_color_speed">Cyflymder</string>
+    <string name="network_traffic_refresh_title">Ail-lwytho</string>
+    <string name="network_traffic_mode_off">I ffwrdd</string>
+    <string name="network_traffic_mode_download">Lawrlwytho</string>
+    <string name="network_traffic_reset">Ailosod</string>
+</resources>

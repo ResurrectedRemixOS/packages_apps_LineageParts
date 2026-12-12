@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_style_title">Estilu</string>
+    <string name="network_traffic_size_title">Tamañu</string>
+    <string name="network_traffic_color_status_bar">Barra d\'estáu</string>
+    <string name="network_traffic_refresh_title">Anovar</string>
+    <string name="network_traffic_mode_off">Non</string>
+    <string name="network_traffic_mode_download">Baxar</string>
+    <string name="network_traffic_reset">Reafitar</string>
+</resources>

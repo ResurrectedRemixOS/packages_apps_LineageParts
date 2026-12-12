@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_style_title">Stil</string>
+    <string name="network_traffic_size_title">Gréisst</string>
+    <string name="network_traffic_color_title">Faarf</string>
+    <string name="network_traffic_refresh_title">Opfrëschen</string>
+    <string name="network_traffic_mode_off">Aus</string>
+    <string name="network_traffic_mode_download">Erofgelueden</string>
+    <string name="network_traffic_reset">Zrécksetzen</string>
+</resources>

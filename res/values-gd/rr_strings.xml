@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_units_category">Aonadan</string>
+    <string name="network_traffic_style_title">Stoidhle</string>
+    <string name="network_traffic_size_title">Meud</string>
+    <string name="network_traffic_color_title">Dath</string>
+    <string name="network_traffic_color_status_bar">Bàr na staid</string>
+    <string name="network_traffic_color_speed">Luaths</string>
+    <string name="network_traffic_refresh_title">Ath-nuadhaich</string>
+    <string name="network_traffic_mode_off">Dheth</string>
+    <string name="network_traffic_mode_download">Luchdaich a-nuas</string>
+    <string name="network_traffic_reset">Ath-shuidhich</string>
+</resources>

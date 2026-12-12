@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_units_category">Aonaid</string>
+    <string name="network_traffic_style_title">Stíl</string>
+    <string name="network_traffic_size_title">Méid</string>
+    <string name="network_traffic_color_title">Dath</string>
+    <string name="network_traffic_color_status_bar">Barra stádais</string>
+    <string name="network_traffic_color_speed">Luas</string>
+    <string name="network_traffic_refresh_title">Athnuaigh</string>
+    <string name="network_traffic_mode_off">As</string>
+    <string name="network_traffic_mode_download">Íoslódáil</string>
+    <string name="network_traffic_reset">Athshocraigh</string>
+</resources>

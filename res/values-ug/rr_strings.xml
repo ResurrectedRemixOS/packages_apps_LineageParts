@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_style_title">ئۇسلۇب</string>
+    <string name="network_traffic_size_title">چوڭلۇقى</string>
+    <string name="network_traffic_color_title">رەڭ</string>
+    <string name="network_traffic_color_status_bar">ھالەت بالداق</string>
+    <string name="network_traffic_refresh_title">يېڭىلا</string>
+    <string name="network_traffic_mode_off">تاقاق</string>
+    <string name="network_traffic_mode_download">چۈشۈر</string>
+    <string name="network_traffic_reset">ئەسلىگە قايتۇر</string>
+</resources>

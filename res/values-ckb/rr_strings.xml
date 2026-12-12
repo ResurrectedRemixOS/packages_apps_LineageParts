@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="network_traffic_units_category">یەکەکان</string>
+    <string name="network_traffic_style_title">شێواز</string>
+    <string name="network_traffic_size_title">قەبارە</string>
+    <string name="network_traffic_color_title">ڕەنگ</string>
+    <string name="network_traffic_color_status_bar">شریتی دۆخ</string>
+    <string name="network_traffic_color_speed">خێرایی</string>
+    <string name="network_traffic_refresh_title">نوێکردنەوە</string>
+    <string name="network_traffic_mode_off">ناچالاک</string>
+    <string name="network_traffic_mode_upload">بارکردن</string>
+    <string name="network_traffic_mode_download">داگرتن</string>
+    <string name="network_traffic_reset">ڕێکخستنەوە</string>
+</resources>
