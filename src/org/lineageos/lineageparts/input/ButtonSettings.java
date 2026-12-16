@@ -234,7 +234,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
                 Action.NOTHING);
         Action edgeLongSwipeAction = Action.fromSettings(resolver,
                 LineageSettings.System.KEY_EDGE_LONG_SWIPE_ACTION,
-                Action.NOTHING);
+                Action.VOLUME_PANEL);
 
         // Navigation bar back long press
         mNavigationBackLongPressAction = initList(KEY_NAVIGATION_BACK_LONG_PRESS,
