@@ -88,6 +88,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
     private static final String KEY_NAVIGATION_APP_SWITCH_DOUBLE_TAP =
             "navigation_app_switch_double_tap";
     private static final String KEY_EDGE_LONG_SWIPE = "navigation_bar_edge_long_swipe";
+    private static final String KEY_CORNER_LONG_SWIPE = "navigation_bar_corner_long_swipe";
     private static final String KEY_POWER_END_CALL = "power_end_call";
     private static final String KEY_HOME_ANSWER_CALL = "home_answer_call";
     private static final String KEY_VOLUME_MUSIC_CONTROLS = "volbtn_music_controls";
@@ -131,6 +132,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
     private ListPreference mNavigationAppSwitchLongPressAction;
     private ListPreference mNavigationAppSwitchDoubleTapAction;
     private ListPreference mEdgeLongSwipeAction;
+    private ListPreference mCornerLongSwipeAction;
     private SwitchPreferenceCompat mPowerEndCall;
     private SwitchPreferenceCompat mHomeAnswerCall;
     private ListPreference mTorchLongPressPowerTimeout;
@@ -256,6 +258,10 @@ public class ButtonSettings extends SettingsPreferenceFragment
 
         // Edge long swipe gesture
         mEdgeLongSwipeAction = initList(KEY_EDGE_LONG_SWIPE, edgeLongSwipeAction);
+
+        // Bottom corner swipe gesture; until one is picked, the swipe opens the assistant.
+        mCornerLongSwipeAction = initList(KEY_CORNER_LONG_SWIPE, Action.fromSettings(resolver,
+                LineageSettings.System.KEY_CORNER_LONG_SWIPE_ACTION, Action.SEARCH));
 
         // Hardware key disabler
         if (isKeyDisablerSupported(getActivity())) {
@@ -540,6 +546,9 @@ public class ButtonSettings extends SettingsPreferenceFragment
 
         mEdgeLongSwipeAction.setEntries(actionEntries);
         mEdgeLongSwipeAction.setEntryValues(actionValues);
+
+        mCornerLongSwipeAction.setEntries(actionEntries);
+        mCornerLongSwipeAction.setEntryValues(actionValues);
     }
 
     @Override
@@ -648,6 +657,10 @@ public class ButtonSettings extends SettingsPreferenceFragment
             handleListChange(mTorchLongPressPowerTimeout, newValue,
                     LineageSettings.System.TORCH_LONG_PRESS_POWER_TIMEOUT);
             return true;
+        } else if (preference == mCornerLongSwipeAction) {
+            handleListChange(mCornerLongSwipeAction, newValue,
+                    LineageSettings.System.KEY_CORNER_LONG_SWIPE_ACTION);
+            return true;
         } else if (preference == mEdgeLongSwipeAction) {
             handleListChange(mEdgeLongSwipeAction, newValue,
                     LineageSettings.System.KEY_EDGE_LONG_SWIPE_ACTION);
@@ -722,6 +735,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
             if (force || navbarEnabled) {
                 if (DeviceUtils.isEdgeToEdgeEnabled(requireContext())) {
                     mNavigationPreferencesCat.addPreference(mEdgeLongSwipeAction);
+                    mNavigationPreferencesCat.addPreference(mCornerLongSwipeAction);
 
                     mNavigationPreferencesCat.removePreference(mNavigationBackLongPressAction);
                     mNavigationPreferencesCat.removePreference(mNavigationHomeLongPressAction);
@@ -737,6 +751,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
                     mNavigationPreferencesCat.addPreference(mNavigationAppSwitchDoubleTapAction);
 
                     mNavigationPreferencesCat.removePreference(mEdgeLongSwipeAction);
+                    mNavigationPreferencesCat.removePreference(mCornerLongSwipeAction);
                 }
             }
         }
@@ -975,6 +990,7 @@ public class ButtonSettings extends SettingsPreferenceFragment
                     result.add(KEY_NAVIGATION_APP_SWITCH_DOUBLE_TAP);
                 } else {
                     result.add(KEY_EDGE_LONG_SWIPE);
+                    result.add(KEY_CORNER_LONG_SWIPE);
                 }
             }
             return result;

@@ -304,6 +304,7 @@
     <string name="navigation_bar_app_switch_long_press_title">Recents long press action</string>
     <string name="navigation_bar_app_switch_double_tap_title">Recents double tap action</string>
     <string name="navigation_bar_edge_long_swipe_title">Edge long swipe action</string>
+    <string name="navigation_bar_corner_long_swipe_title">Bottom corner swipe action</string>
 
     <!-- Power menu -->
     <string name="power_menu_title">Power menu</string>
